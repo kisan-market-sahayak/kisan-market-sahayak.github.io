@@ -12,13 +12,15 @@ Open `data/prices.csv`, press the pencil button, add one line and press **Commit
 
 The order is: date, crop, market, low, high, common price, source. The website shows the new price in a few minutes.
 
+**Important:** a price more than 10 days old is not used. The website then shows "No price" for that mandi. So add new prices at least once a week.
+
 ## Change the costs
 
 | File | What is in it |
 |---|---|
 | `data/mandis.csv` | Commission, loading and weighing for each mandi |
 | `data/villages.csv` | Villages, and the distance from each village to each mandi. Farmers cannot change these |
-| `data/settings.csv` | Transport rate per quintal per km |
+| `data/settings.csv` | Transport rate, how many days a price stays valid, and the past-day buttons |
 | `data/crops.csv` | Crop names in three languages |
 
 When you have real costs, change "Costs are samples" to `No` in `data/settings.csv`.
