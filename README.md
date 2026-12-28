@@ -20,7 +20,7 @@ The order is: date, crop, market, low, high, common price, source. The website s
 |---|---|
 | `data/mandis.csv` | Commission, loading and weighing for each mandi |
 | `data/villages.csv` | Villages, and the distance from each village to each mandi. Farmers cannot change these |
-| `data/settings.csv` | Transport rate, how many days a price stays valid, and the past-day buttons |
+| `data/settings.csv` | Transport rate, and how many days a price stays valid |
 | `data/crops.csv` | Crop names in three languages |
 
 When you have real costs, change "Costs are samples" to `No` in `data/settings.csv`.
