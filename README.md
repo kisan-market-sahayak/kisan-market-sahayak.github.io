@@ -17,7 +17,7 @@ The order is: date, crop, market, low, high, common price, source. The website s
 | File | What is in it |
 |---|---|
 | `data/mandis.csv` | Distance, commission, loading and weighing for each mandi |
-| `data/settings.csv` | Starting village, vehicle rate, how much the vehicle carries |
+| `data/settings.csv` | Starting village, and the transport rate per quintal per km |
 | `data/crops.csv` | Crop names in three languages |
 
 When you have real costs, change "Costs are samples" to `No` in `data/settings.csv`.
