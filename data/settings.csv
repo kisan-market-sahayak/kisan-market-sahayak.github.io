@@ -2,6 +2,5 @@
 Start village,Kondhali
 Start village in Marathi,कोंढाळी
 Start village in Hindi,कोंढाली
-"Vehicle rate, Rs per km",25
-"Vehicle can carry, quintals",15
+"Transport, Rs per quintal per km",1.5
 Costs are samples (Yes or No),Yes
