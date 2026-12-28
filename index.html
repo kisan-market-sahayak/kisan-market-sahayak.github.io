@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="mr"><head><meta charset="utf-8"><title>Kisan Market Sahayak</title>
+<meta name="description" content="See the money in hand for each mandi before you sell your crop.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14532D">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700;800&display=swap">
+<style>
+/* One light palette on purpose: farmers read this outdoors in the sun. */
+:root{color-scheme:light;--ink:#1c2b22;--soft:#51635a;--deep:#14532d;--green:#1e7b34;--pale:#eaf6ec;--line:#c5ddcb;--sun:#f6b900;--sunpale:#fff3cc;--warn:#a34406;--page:#fff}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--page);color:var(--ink);font:17px/1.5 Mukta,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;padding-bottom:84px;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:24px;line-height:1.2;font-weight:800;color:var(--deep)}h3{font-size:19px;font-weight:700;line-height:1.3;color:var(--deep)}
+button,input{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}
+:focus-visible{outline:3px solid #1f5fa8;outline-offset:2px}
+.wrap{max-width:1080px;margin:auto;padding:0 16px}.soft{color:var(--soft);font-size:15px}
+.seg{display:flex;border:2px solid var(--deep);border-radius:12px;overflow:hidden;background:#fff}
+.seg button{flex:1;min-height:44px;padding:4px 12px;border:0;background:none;font-weight:700;white-space:nowrap}
+.seg button+button{border-left:1px solid var(--line)}.seg [aria-pressed=true]{background:var(--deep);color:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{position:relative;background:#bfe4f7;overflow:hidden}
+header .art{position:absolute;inset:0;width:100%;height:100%}
+header .wrap{position:relative;height:236px;padding-top:12px}
+header .seg{width:max-content;max-width:100%}header .seg button{flex:none}
+header .man{position:absolute;bottom:0;right:max(4px,calc(50% - 540px));height:86%}
+h1{font-size:clamp(30px,8.4vw,46px);line-height:1.04;font-weight:800;color:#0d3b1f;margin-top:12px;max-width:62%}
+header p{font-size:16px;font-weight:500;line-height:1.25;max-width:58%;margin-top:6px;color:#0d3b1f}
+@media(min-width:800px){header .wrap{height:250px;padding-top:20px}header p{font-size:20px}}
+</style>
+<header><svg class="art" viewBox="0 0 800 216" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<path d="M0 150Q180 118 380 148T800 132V216H0Z" fill="#a9d9a0"/><path d="M0 170Q250 146 480 168T800 156V216H0Z" fill="#6fbd72"/><path d="M0 192Q400 172 800 188V216H0Z" fill="#1e7b34"/>
+<g stroke="#4aa655" stroke-width="3"><path d="M430 184L300 216M470 183L400 216M510 183L490 216M550 183L580 216M590 184L670 216M630 184L770 216"/></g>
+</svg><svg class="man" viewBox="-175 -112 420 532" aria-hidden="true"><circle cx="165" cy="-30" r="66" fill="#ffd23f"/><path d="M-150 420C-150 250-110 190-40 175H60C130 190 165 250 165 420Z" fill="#fff"/><path d="M-40 175L10 235 60 175Z" fill="#e1e9ec"/><path d="M-32 130h84v50q-42 40-84 0z" fill="#8f5532"/><ellipse cx="10" cy="70" rx="72" ry="84" fill="#a86a42"/><ellipse cx="-63" cy="78" rx="14" ry="20" fill="#a86a42"/><ellipse cx="83" cy="78" rx="14" ry="20" fill="#a86a42"/><path d="M-78 40C-100-70-20-105 20-98 90-95 115-30 96 42 50 10-30 8-78 40Z" fill="#fff"/><path d="M-80 30C-30-30 50-45 98 5M-86 0C-40-55 40-75 90-35M-70-40C-30-80 30-92 66-72" stroke="#c8d3d8" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M-78 38C-105 70-112 120-100 160-86 140-76 100-66 52Z" fill="#eef2f3"/><circle cx="-16" cy="72" r="7" fill="#2a1a10"/><circle cx="38" cy="72" r="7" fill="#2a1a10"/><path d="M-32 54q16-10 30 0M24 54q14-10 30 0" stroke="#2a1a10" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M10 76q10 22-4 24" stroke="#7e4826" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-26 112q18-14 37-4 19-10 37 4-18 10-37 4-19 6-37-4z" fill="#2a1a10"/><path d="M-8 126q19 14 38 0" stroke="#6b3517" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div class="wrap">
+<div class="seg" id="langs" role="group" aria-label="Language"><button data-lang="mr" lang="mr">मराठी</button><button data-lang="hi" lang="hi">हिंदी</button><button data-lang="en" lang="en">English</button></div>
+<h1 data-t="app"></h1><p data-t="tag"></p></div></header>
+
+<style>
+nav{position:fixed;inset:auto 0 0;z-index:5;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0)}
+nav button{flex:1;min-height:64px;border:0;background:none;font-weight:700;font-size:15px;line-height:1.2;color:var(--soft);display:grid;place-items:center;align-content:center;gap:3px}
+nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav [aria-current=page]{color:var(--deep);background:var(--pale)}
+@media(min-width:800px){body{padding-bottom:32px}nav{position:sticky;inset:0 0 auto;border:0;border-bottom:1px solid var(--line);justify-content:center}nav button{flex:none;display:flex;min-height:56px;padding:0 28px;font-size:18px;gap:10px}}
+</style>
+<nav aria-label="Pages"><button data-tab="sell"><svg viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M4 7h16M4 7l-2 7h5zM20 7l-3 7h5z"/></svg><span data-t="nSell"></span></button><button data-tab="price"><svg viewBox="0 0 24 24"><path d="M3 20h18M4 15l5-5 4 3 7-8"/></svg><span data-t="nPrice"></span></button><button data-tab="res"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM9 12h6M9 16h6"/></svg><span data-t="nRes"></span></button></nav>
+
+<style>
+#sell{display:grid;gap:22px;padding-top:18px}
+.ask{display:grid;gap:14px}.row{display:grid;gap:6px}
+label,.lab{font-weight:700;font-size:17px;line-height:1.3}
+.step{display:flex;gap:8px;align-items:stretch}.step button{width:56px;min-height:56px;border:0;border-radius:12px;background:var(--deep);color:#fff;font-size:30px;font-weight:700;line-height:1}
+input{width:100%;min-height:50px;border:2px solid #87a592;border-radius:12px;background:#fff;padding:4px 12px;font-size:20px;font-weight:700}
+input::placeholder{color:#51635a;font-weight:500}
+.step input{width:120px;text-align:center;font-size:26px}
+.crop{font-size:20px;font-weight:800;color:var(--deep)}
+.best{background:var(--sun);border-radius:18px;padding:16px 18px 14px}
+.best .big{font-size:clamp(42px,13vw,60px);font-weight:800;line-height:1.05;letter-spacing:-.01em}
+.best h3{font-size:28px;font-weight:800;color:var(--ink);line-height:1.15}.best .soft,.best .date{color:#3c3200}
+.sum{font-size:16px;font-weight:500;margin-top:4px}.date{font-size:14px;color:var(--soft)}
+.other{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:14px 2px;border-bottom:1px solid var(--line)}
+.other b{font-size:25px;line-height:1.2;text-align:right}.other h3{font-size:22px}.other .less{text-align:right;color:var(--warn);font-weight:700;font-size:16px}
+.other .wide{grid-column:1/-1}
+.note{background:var(--sunpale);border-radius:12px;padding:10px 14px;font-size:16px;line-height:1.4}
+.edit{background:var(--pale);margin:0 -16px;padding:20px 16px 24px;display:grid;gap:16px;align-content:start}
+.mk{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;background:#fff;border-radius:14px;padding:12px 14px 14px}.mk h3{grid-column:1/-1}.mk label{font-size:15px;font-weight:500;color:var(--soft)}
+.mk label{align-self:end}.mk>div{display:grid;grid-template-rows:1fr auto;gap:4px}.tight button{white-space:normal;padding:4px 6px;line-height:1.2}
+details.mk{display:block;padding:0 14px}details.mk summary{justify-content:space-between;gap:10px;text-decoration:none;font-size:20px;min-height:56px;list-style:none}details.mk summary::-webkit-details-marker{display:none}details.mk summary span{font-size:16px;color:var(--ink);font-weight:500;text-align:right}details.mk summary u{color:#1f5fa8;font-weight:700;text-underline-offset:3px}
+.mk>.in{display:grid;grid-template:none/1fr 1fr;gap:12px;padding-bottom:16px}.in>div{display:grid;grid-template-rows:1fr auto;gap:4px}input[aria-invalid=true]{border-color:#b3261e;background:#fdeceb}
+.bk{display:grid;grid-template-columns:1fr auto;gap:3px 12px;margin:10px 0 0;font-size:16px;line-height:1.35}.bk dd{margin:0;text-align:right;font-weight:700;white-space:nowrap}.bk dt{font-weight:500}.bk .end{border-top:2px solid currentColor;padding-top:5px;margin-top:3px;font-weight:800}
+.other details{grid-column:1/-1}.other summary{min-height:44px;font-size:16px}.other .bk{margin:0 0 6px}
+.plain{min-height:48px;border:2px solid var(--deep);border-radius:12px;background:#fff;color:var(--deep);font-weight:700;padding:6px 16px;text-align:center;text-decoration:none;display:grid;place-items:center}
+.wa{background:var(--deep);color:#fff}
+@media(min-width:800px){#sell{grid-template-columns:1.1fr 1fr;gap:32px;padding-top:28px}.edit{margin:0;border-radius:18px;padding:22px}}
+</style>
+<main class="wrap" id="sell"><div class="ask">
+<div class="row" id="cropRow"></div>
+<div class="row"><label for="qty" data-t="qty"></label><div class="step"><button id="minus" aria-label="−1">−</button><input id="qty" inputmode="decimal" autocomplete="off"><button id="plus" aria-label="+1">+</button></div></div>
+<div class="row"><span class="lab" data-t="day"></span><div class="seg" id="days"></div></div>
+<div id="results" aria-live="polite"></div>
+<p class="note" id="ex" data-t="example"></p>
+<p class="soft" id="old" data-t="old"></p>
+<a class="plain wa" id="wa" target="_blank" rel="noopener" data-t="wa"></a>
+<p class="soft" data-t="promise"></p></div>
+<section class="edit"><h2 data-t="edit"></h2><p data-t="editHint" class="soft"></p>
+<div class="row"><span class="lab" data-t="how"></span><div class="seg tight" id="mode"><button data-mode="km" data-t="byKm"></button><button data-mode="trip" data-t="byTrip"></button><button data-mode="share" data-t="byShare"></button></div><p class="soft" id="modeHint"></p></div>
+<div id="common" class="mk"></div><div id="fields" class="row" style="gap:12px"></div><p class="soft" data-t="zero"></p><button class="plain" id="reset" data-t="reset"></button></section></main>
+
+<style>
+#price{padding-top:20px;display:grid;gap:18px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.three b{display:block;font-size:clamp(22px,6.4vw,34px);line-height:1.15}.three span{font-size:14px;color:var(--soft);line-height:1.25;display:block}
+#chart{display:block;width:100%;height:270px;touch-action:pan-y}#chart text{font:600 13px Mukta,"Noto Sans Devanagari",sans-serif;fill:var(--ink)}
+#read{font-size:18px;font-weight:700;min-height:28px}
+.fore{background:var(--deep);color:#fff;border-radius:18px;padding:18px}.fore h2{color:var(--sun);margin-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:right;padding:8px 4px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th{font-weight:700;color:var(--deep);line-height:1.25;vertical-align:bottom}th:first-child,td:first-child{text-align:left}
+summary{min-height:48px;display:flex;align-items:center;font-weight:700;color:var(--deep);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+#res{padding-top:20px;display:grid;gap:26px}#res section{display:grid;gap:10px}#res li{margin-bottom:6px}#res ul{margin:0;padding-left:22px}#res a{color:#1f5fa8}
+.st{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}.st span{border-radius:8px;text-align:center;font-weight:700;font-size:14px;padding:3px 0;background:var(--sunpale)}.st .on{background:var(--green);color:#fff}
+@media(min-width:800px){#res{grid-template-columns:1fr 1fr;gap:32px 44px}#res>h2,#res>p{grid-column:1/-1}}
+</style>
+<main class="wrap" id="price" hidden><h2 id="pTitle"></h2><div class="seg" id="pMk"></div><div class="three" id="three"></div>
+<div><p id="read" aria-live="polite"></p><svg id="chart" role="img"></svg><p class="soft" data-t="scale"></p></div>
+<div class="fore"><h2 data-t="fTitle"></h2><p data-t="fBody"></p></div>
+<details><summary data-t="all"></summary><div id="tbl"></div></details></main>
+
+<main class="wrap" id="res" lang="en" hidden><h2>Research page</h2><p id="resNote" class="soft"></p>
+<section><h3>What works today</h3><div id="steps"></div></section>
+<section><h3>Prices saved in the app</h3><div id="cover"></div><p class="soft">Prices are in rupees per quintal. We use the most common (modal) price of the day. Days without a report are left blank.</p></section>
+<section><h3>How we will test the AI</h3><ul><li><b>Simple guess:</b> the next price is the same as the last price.</li><li><b>Random Forest</b> and <b>Gradient Boosting</b> must do better than this guess.</li><li>The AI learns from old dates. We test it on new dates that it has not seen.</li><li>We will report MAE, RMSE and MAPE here after the test. There is no accuracy figure yet.</li></ul></section>
+<section><h3>How money in hand is worked out</h3><p><b>Money in hand = sale − commission − transport − loading − weighing − other costs</b></p><ul><li><b>Commission:</b> a percentage of the sale value.</li><li><b>Transport:</b> distance × 2 × rate per km × number of trips. The farmer can type the real fare instead.</li><li><b>Trips:</b> quintals ÷ what the vehicle can carry, rounded up.</li><li><b>Market fee:</b> not subtracted, because the buyer should pay it.</li></ul><div id="rates"></div><p class="soft" id="rateNote"></p></section>
+<section><h3>Limits</h3><ul><li>Money in hand is price minus selling costs. It does not subtract seed, fertiliser or other farming costs.</li><li>The real price depends on crop quality and moisture.</li><li>Real fares can differ from the distance estimate. Many drivers have a minimum fare for short trips.</li><li>The app does not ask for a name or mobile number. What a farmer types stays on their phone.</li></ul></section>
+<section><h3>Where the prices come from</h3><p id="src"></p><p class="soft">Please check a price on <a href="https://agmarknet.gov.in" target="_blank" rel="noopener">agmarknet.gov.in</a> before using it in a report.</p></section></main>
+
+<script>
+/* First numbers. They are used only if the files in the data folder cannot be read. */
+const SEED={"crops":[["Soybean","सोयाबीन","सोयाबीन"]],"markets":[["Nagpur","नागपूर","नागपुर",48,2,15,5,0],["Katol","काटोल","काटोल",17,2,15,5,0],["Wardha","वर्धा","वर्धा",58,2,15,5,0]],"prices":[["2026-12-01","Soybean","Nagpur",7300,7650,7562,"commodityonline.com"],["2026-12-02","Soybean","Nagpur",7100,7510,7407,"commodityonline.com"],["2026-12-03","Soybean","Nagpur",6750,7530,7335,"commodityonline.com"],["2026-12-04","Soybean","Nagpur",7200,7550,7462,"commodityonline.com"],["2026-12-05","Soybean","Nagpur",6950,7451,7325,"commodityonline.com"],["2026-12-07","Soybean","Nagpur",7100,7361,7295,"commodityonline.com"],["2026-12-08","Soybean","Nagpur",6900,7390,7267,"commodityonline.com"],["2026-12-09","Soybean","Nagpur",6950,7300,7212,"commodityonline.com"],["2026-12-11","Soybean","Nagpur",6802,7200,7100,"commodityonline.com"],["2026-12-12","Soybean","Nagpur",6800,7300,7175,"commodityonline.com"],["2026-12-26","Soybean","Nagpur",7100,7365,7298,"khetisetu.com"],["2026-12-02","Soybean","Katol","","",7350,"khetisetu.com"],["2026-12-06","Soybean","Katol",7400,7500,7500,"commodityonline.com"],["2026-12-07","Soybean","Katol",5900,7450,6850,"commodityonline.com"],["2026-12-08","Soybean","Katol",7150,7440,7250,"commodityonline.com"],["2026-12-10","Soybean","Katol",6000,7238,6850,"commodityonline.com"],["2026-12-11","Soybean","Katol",7200,7341,7300,"commodityonline.com"],["2026-12-13","Soybean","Katol",7245,7445,7300,"commodityonline.com"],["2026-12-15","Soybean","Katol",7401,7475,7450,"commodityonline.com"],["2026-12-20","Soybean","Katol",7100,7300,7200,"commodityonline.com"],["2026-12-25","Soybean","Katol",7325,7400,7380,"commodityonline.com"],["2026-12-27","Soybean","Katol",7300,7601,7500,"commodityonline.com"],["2026-11-17","Soybean","Wardha",7250,7525,7350,"commodityonline.com"],["2026-11-19","Soybean","Wardha",7305,7680,7525,"commodityonline.com"],["2026-11-20","Soybean","Wardha",7405,7730,7550,"commodityonline.com"],["2026-11-25","Soybean","Wardha",7850,8000,7925,"commodityonline.com"],["2026-11-30","Soybean","Wardha",7540,7825,7710,"commodityonline.com"],["2026-12-02","Soybean","Wardha",7450,7735,7675,"commodityonline.com"],["2026-12-03","Soybean","Wardha",7605,7830,7725,"commodityonline.com"],["2026-12-09","Soybean","Wardha",7340,7500,7420,"commodityonline.com"],["2026-12-10","Soybean","Wardha",7210,7425,7350,"commodityonline.com"],["2026-12-17","Soybean","Wardha",7300,7475,7450,"commodityonline.com"],["2026-12-23","Soybean","Wardha",7250,7515,7420,"khetisetu.com"]],"settings":[["Start village","Kondhali"],["Start village in Marathi","कोंढाळी"],["Start village in Hindi","कोंढाली"],["Vehicle rate, Rs per km",25],["Vehicle can carry, quintals",15],["Costs are samples (Yes or No)","Yes"]]};
+/* Reads the simple tables in the data folder. */
+function table(text){return text.replace(/^\uFEFF/,'').split(/\r?\n/).slice(1).filter(x=>x.trim()).map(x=>(x.match(/("([^"]|"")*"|[^,]*)(,|$)/g)||[]).map(c=>c.replace(/,$/,'').replace(/^"|"$/g,'').replace(/""/g,'"')))}
+async function getData(){try{const [prices,markets,crops,settings]=await Promise.all(['prices','mandis','crops','settings'].map(async n=>{const a=await fetch('data/'+n+'.csv',{signal:AbortSignal.timeout?.(6000)});if(!a.ok)throw Error(n);return table(await a.text())}));return clean_({prices,markets,crops,settings})}catch(e){console.warn('Using the first numbers',e);return SEED}}
+/* Leaves out rows with a wrong date, an unknown market or no price. */
+function clean_(d) {
+  function s(x) { return String(x == null ? '' : x).trim(); }
+  function n(x) { var v = Number(s(x).replace(/[,₹\s]/g, '')); return v > 0 ? v : ''; }
+  var markets = d.markets.filter(function (r) { return s(r[0]); })
+    .map(function (r) { return [s(r[0]), s(r[1]), s(r[2])].concat([3, 4, 5, 6, 7].map(function (i) { return n(r[i]) || 0; })); });
+  var crops = d.crops.filter(function (r) { return s(r[0]); }).map(function (r) { return [s(r[0]), s(r[1]), s(r[2])]; });
+  /* Settings are found by name, so the row order does not matter. A wrong value falls back to the first one. */
+  var settings = SEED.settings.map(function (x) {
+    var hit = (d.settings || []).filter(function (r) { return s(r[0]) === x[0]; })[0];
+    var v = hit ? (typeof x[1] === 'number' ? n(hit[1]) : s(hit[1])) : '';
+    return [x[0], v || x[1]];
+  });
+  var known = {}, seen = {};
+  markets.forEach(function (r) { known['m' + r[0]] = 1; });
+  crops.forEach(function (r) { known['c' + r[0]] = 1; });
+  d.prices.forEach(function (r) {
+    var day = day_(r[0]), crop = s(r[1]), market = s(r[2]), price = n(r[5]);
+    if (day && price && known['m' + market] && known['c' + crop])
+      seen[day + '|' + crop + '|' + market] = [day, crop, market, n(r[3]), n(r[4]), price, s(r[6])];
+  });
+  var prices = Object.keys(seen).sort().map(function (k) { return seen[k]; });
+  crops = crops.filter(function (c) { return prices.some(function (p) { return p[1] === c[0]; }); });
+  return prices.length ? { crops: crops, markets: markets, prices: prices, settings: settings } : SEED;
+}
+
+/* Reads 2026-12-28, 28/12/2026, 28-12-2026 or a real Sheet date. */
+function day_(x) {
+  if (Object.prototype.toString.call(x) === '[object Date]') return isNaN(x) ? '' : Utilities.formatDate(x, 'Asia/Kolkata', 'yyyy-MM-dd');
+  var t = String(x == null ? '' : x).trim(), a = t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/), b = t.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);
+  var p = a ? [+a[1], +a[2], +a[3]] : b ? [+b[3], +b[2], +b[1]] : null;
+  if (!p) return '';
+  var d = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+  if (d.getUTCMonth() !== p[1] - 1 || d.getUTCDate() !== p[2]) return '';
+  return d.toISOString().slice(0, 10);
+}
+
+(async()=>{const DATA=await getData();
+const T={
+app:["किसान मार्केट सहायक","किसान मार्केट सहायक","Kisan Market Sahayak"],
+tag:["विकण्याआधी हातात येणारे पैसे पाहा","बेचने से पहले हाथ में आने वाले पैसे देखें","See your money in hand before you sell"],
+nSell:["विक्री","बिक्री","Sell"],nPrice:["भाव","भाव","Prices"],nRes:["संशोधन","शोध","Research"],
+crop:["पीक","फसल","Crop"],qty:["किती क्विंटल विकायचे?","कितने क्विंटल बेचने हैं?","How many quintals to sell?"],
+day:["कोणत्या दिवसाचे भाव?","किस दिन के भाव?","Prices of which day?"],latest:["सर्वात नवीन","सबसे नए","Newest"],
+best:["सर्वात चांगला बाजार","सबसे अच्छी मंडी","Best market"],hand:["हातात येणारे पैसे","हाथ में आने वाले पैसे","Money in hand"],
+more:["{m} बाजारापेक्षा ₹{x} जास्त","{m} से ₹{x} ज़्यादा","₹{x} more than {m}"],less:["₹{x} कमी","₹{x} कम","₹{x} less"],
+sale:["विक्री: {q} क्विंटल × ₹{p}","बिक्री: {q} क्विंटल × ₹{p}","Sale: {q} quintals × ₹{p}"],
+bComm:["अडत (कमिशन) {n}%","आढ़त (कमीशन) {n}%","Commission {n}%"],bTr:["वाहतूक","ढुलाई","Transport"],trip1:["1 फेरी","1 फेरा","1 trip"],trips:["{n} फेऱ्या","{n} फेरे","{n} trips"],bLoad:["हमाली","हम्माली","Loading"],bWeigh:["तोलाई","तुलाई","Weighing"],bOther:["इतर","दूसरे खर्च","Other"],
+see:["हिशोब पाहा","हिसाब देखें","See the sums"],costs:["खर्च ₹{x}","खर्च ₹{x}","Costs ₹{x}"],change:["बदला","बदलें","Change"],
+dated:["{d} चा भाव · {a}","{d} का भाव · {a}","Price of {d} · {a}"],ago:["{n} दिवस जुना","{n} दिन पुराना","{n} days old"],ago1:["1 दिवस जुना","1 दिन पुराना","1 day old"],today:["आजचा","आज का","today"],
+typed:["तुम्ही लिहिलेला भाव","आपका लिखा हुआ भाव","Price you typed"],loss:["यात तोटा आहे","इसमें घाटा है","This is a loss"],
+none:["क्विंटल लिहा, मग उत्तर दिसेल.","क्विंटल लिखें, फिर जवाब दिखेगा।","Type the quintals to see the answer."],noPrice:["भाव नाही","भाव नहीं है","No price"],
+old:["भाव रोज बदलतो. विकण्याआधी बाजारात फोन करून आजचा भाव विचारा.","भाव रोज़ बदलता है। बेचने से पहले मंडी में फ़ोन करके आज का भाव पूछें।","Prices change every day. Phone the mandi and ask today’s price before you sell."],
+wa:["WhatsApp वर पाठवा","WhatsApp पर भेजें","Send on WhatsApp"],
+promise:["हा फक्त अंदाज आहे, हमी नाही. अंतिम निर्णय तुमचा.","यह सिर्फ़ अनुमान है, गारंटी नहीं। आख़िरी फ़ैसला आपका।","This is an estimate, not a promise. The final choice is yours."],
+edit:["भाव आणि खर्च बदला","भाव और खर्च बदलें","Change price and costs"],
+editHint:["खर्च आधीच भरले आहेत. तुमच्या मंडीप्रमाणे कोणताही आकडा बदला.","खर्च पहले से भरे हैं। अपनी मंडी के हिसाब से कोई भी संख्या बदलें।","Costs are already filled in. Change any number to match your mandi."],
+how:["माल मंडीत कसा नेणार?","माल मंडी तक कैसे ले जाएँगे?","How will the crop reach the mandi?"],byKm:["अंतरानुसार","दूरी से","By distance"],byTrip:["फेरीचे भाडे","फेरे का भाड़ा","Fare per trip"],byShare:["सामायिक गाडी","साझा गाड़ी","Shared vehicle"],
+hkm:["अंतर {v} गावापासून आहे. भाडे = अंतर × 2 (जाणे-येणे) × दर × फेऱ्या. तुमचे गाव वेगळे असेल तर किमी बदला.","दूरी {v} गाँव से है। भाड़ा = दूरी × 2 (आना-जाना) × रेट × फेरे। आपका गाँव अलग हो तो किमी बदलें।","Distances are from {v} village. Fare = distance × 2 (both ways) × rate × trips. If your village is different, change the km."],
+htrip:["रिकामे परत येण्याचे भाडे धरा. स्वतःची गाडी असेल तर डिझेल, टोल आणि ड्रायव्हरचा खर्च लिहा.","खाली लौटने का भाड़ा भी जोड़ें। अपनी गाड़ी हो तो डीज़ल, टोल और ड्राइवर का खर्च लिखें।","Include the empty return. For your own vehicle, write the diesel, toll and driver cost."],
+hshare:["फक्त तुमच्या मालाचे भाडे लिहा.","सिर्फ़ अपने माल का भाड़ा लिखें।","Write only the fare for your crop."],
+fRate:["गाडीचा दर, ₹ प्रति किमी","गाड़ी का रेट, ₹ प्रति किमी","Vehicle rate, ₹ per km"],fCap:["गाडीत किती क्विंटल बसतात?","गाड़ी में कितने क्विंटल आते हैं?","Quintals the vehicle can carry"],
+fPrice:["भाव, ₹ प्रति क्विंटल","भाव, ₹ प्रति क्विंटल","Price, ₹ per quintal"],fKm:["अंतर, किमी (एक बाजू)","दूरी, किमी (एक तरफ़)","Distance, km (one way)"],fFare:["एका फेरीचे भाडे, ₹","एक फेरे का भाड़ा, ₹","Fare for one trip, ₹"],fShare:["भाडे, ₹ प्रति क्विंटल","भाड़ा, ₹ प्रति क्विंटल","Fare, ₹ per quintal"],
+fComm:["अडत (कमिशन), %","आढ़त (कमीशन), %","Commission (adat), %"],fLoad:["हमाली, ₹ प्रति क्विंटल","हम्माली, ₹ प्रति क्विंटल","Loading (hamali), ₹ per quintal"],fWeigh:["तोलाई, ₹ प्रति क्विंटल","तुलाई, ₹ प्रति क्विंटल","Weighing (tolai), ₹ per quintal"],fOther:["इतर खर्च, एकूण ₹","दूसरे खर्च, कुल ₹","Other costs, total ₹"],
+zero:["एखादा खर्च कापला जात नसेल तर 0 लिहा.","कोई खर्च नहीं कटता हो तो 0 लिखें।","If a cost is not cut, type 0."],
+example:["हे खर्च नमुन्यासाठी आहेत. तुमचे खरे खर्च लिहा.","ये खर्च नमूने के लिए हैं। अपने असली खर्च लिखें।","These costs are samples. Type your real costs."],
+reset:["पहिले आकडे परत आणा","पहले वाली संख्याएँ वापस लाएँ","Go back to the filled-in numbers"],
+pTitle:["{c}: बाजारभाव","{c}: मंडी भाव","{c} prices"],newest:["नवीन भाव","नया भाव","Newest"],high:["सर्वात जास्त","सबसे ज़्यादा","Highest"],low:["सर्वात कमी","सबसे कम","Lowest"],
+scale:["आलेखावर बोट ठेवा, त्या दिवसाचा भाव दिसेल. तुटक रेष म्हणजे मधल्या दिवसांचे भाव नाहीत. आलेख शून्यापासून सुरू होत नाही.","ग्राफ़ पर उँगली रखें, उस दिन का भाव दिखेगा। टूटी रेखा का मतलब है कि बीच के दिनों के भाव नहीं हैं। ग्राफ़ शून्य से शुरू नहीं होता।","Touch the chart to see the price of a day. A dashed line means no prices for the days between. The scale does not start at zero."],
+fTitle:["पुढील दिवसांचा अंदाज","आने वाले दिनों का अनुमान","Estimate for coming days"],
+fBody:["अजून तयार नाही. AI ला शिकवण्यासाठी 3 ते 5 वर्षांचे भाव लागतात. चाचणी झाल्यावरच इथे अंदाज दिसेल.","अभी तैयार नहीं है। AI को सिखाने के लिए 3 से 5 साल के भाव चाहिए। जाँच के बाद ही यहाँ अनुमान दिखेगा।","Not ready yet. The AI needs 3 to 5 years of prices to learn. An estimate will show here only after testing."],
+all:["सर्व जतन केलेले भाव पाहा","सभी सहेजे हुए भाव देखें","See all saved prices"],hDate:["दिवस","दिन","Day"],hMin:["कमी","कम","Low"],hMax:["जास्त","ज़्यादा","High"],hMod:["भाव","भाव","Price"],
+resNote:["हे पान परीक्षक आणि संशोधनासाठी आहे, म्हणून इंग्रजीत आहे.","यह पेज परीक्षकों और शोध के लिए है, इसलिए अंग्रेज़ी में है।","For judges and research work."]};
+const MON=["जाने फेब्रु मार्च एप्रिल मे जून जुलै ऑग सप्टें ऑक्टो नोव्हें डिसें","जन फ़र मार्च अप्रैल मई जून जुला अग सितं अक्टू नवं दिसं","Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec"].map(s=>s.split(' '));
+const $=i=>document.getElementById(i),LG=['mr','hi','en'],esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const now=()=>{const d=new Date();return [d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-')};
+const crops=DATA.crops,markets=DATA.markets,P=DATA.prices.map(r=>({d:r[0],c:r[1],m:r[2],lo:r[3],hi:r[4],p:r[5],s:r[6]})).sort((a,b)=>a.d<b.d?-1:1);
+let S={lang:'mr',tab:'sell',crop:crops[0][0],qty:'20',day:'',mode:'km',price:{},cost:{},all:{},open:{},on:now(),pm:markets[0][0]};
+const KEY='kms2',load=o=>{if(!o||typeof o!=='object')return;for(const k in S)if(k in o&&typeof o[k]===typeof S[k])S[k]=o[k];if(!['km','trip','share'].includes(S.mode))S.mode='km';if(S.on!==now()){S.price={};S.on=now()}if(!LG.includes(S.lang))S.lang='mr';if(!crops.some(c=>c[0]===S.crop))S.crop=crops[0][0];if(!markets.some(m=>m[0]===S.pm))S.pm=markets[0][0];if(!['sell','price','res'].includes(S.tab))S.tab='sell';if(S.day&&!common().includes(S.day))S.day=''};
+const L=()=>LG.indexOf(S.lang),t=(k,v={})=>T[k][L()].replace(/\{(\w+)\}/g,(_,x)=>v[x]);
+const name=(list,k)=>{const r=list.find(x=>x[0]===k);return r?(L()===0?r[1]:L()===1?r[2]:r[0])||r[0]:k};
+const f=n=>(n<0?'−':'')+Math.abs(Math.round(n)).toLocaleString('en-IN');
+const rs=n=>n<0?'−₹'+f(-n):'₹'+f(n);
+const num=s=>{const x=String(s??'').replace(/[०-९]/g,c=>c.charCodeAt(0)-0x966).replace(/[,\s₹]/g,'');return /^\d*\.?\d+$|^\d+\.$/.test(x)?Math.min(+x,1e7):null};
+const day=(d,y)=>{const[a,b,c]=d.split('-').map(Number);return c+' '+MON[L()][b-1]+(y?' '+a:'')},ms=d=>{const[a,b,c]=d.split('-').map(Number);return Date.UTC(a,b-1,c)/864e5};
+const age=d=>{const n=ms(now())-ms(d);return n<=0?t('today'):n===1?t('ago1'):t('ago',{n})};
+const of=(m,c=S.crop)=>P.filter(r=>r.m===m&&r.c===c),live=()=>markets.filter(m=>of(m[0]).length);
+const common=()=>{const l=live();return l.length<2?[]:[...new Set(P.filter(r=>r.c===S.crop).map(r=>r.d))].filter(d=>l.every(m=>of(m[0]).some(r=>r.d===d))).sort().reverse().slice(0,3)};
+const saved=m=>{const r=of(m);return S.day?r.find(x=>x.d===S.day):r[r.length-1]};
+const set=DATA.settings.map(x=>x[1]),COST=['km','comm','load','weigh','other'],mk=m=>markets.find(x=>x[0]===m);
+const common_=k=>k==='rate'?+set[3]||0:+set[4]||1,G=k=>{const v=num(S.all[k]);return v===null||k==='cap'&&!v?common_(k):v};
+const preset=(m,k)=>k==='fare'?Math.round((num(S.cost[m+'|km'])??mk(m)[3])*2*G('rate')):k==='share'?Math.round((num(S.cost[m+'|km'])??mk(m)[3])*2*G('rate')/G('cap')):+mk(m)[3+COST.indexOf(k)]||0;
+const C=(m,k)=>num(S.cost[m+'|'+k])??preset(m,k);
+function costs(m,p,q){const n=Math.ceil(q/G('cap')-1e-9),R=Math.round,comm=Math.min(100,C(m,'comm')),o={sale:R(p*q),n:S.mode==='share'?0:n,pc:comm,comm:R(p*q*comm/100),tr:R(S.mode==='km'?C(m,'km')*2*G('rate')*n:S.mode==='trip'?C(m,'fare')*n:C(m,'share')*q),load:R(C(m,'load')*q),weigh:R(C(m,'weigh')*q),other:R(C(m,'other'))};o.cost=o.comm+o.tr+o.load+o.weigh+o.other;o.total=o.sale-o.cost;return o}
+function calc(){const q=num(S.qty);if(!q)return null;return live().map(([m])=>{const r=saved(m),own=num(S.price[m]),p=own||(r&&r.p);return p?{m,p,own:!!own,d:r&&r.d,...costs(m,p,q)}:null}).filter(Boolean).sort((a,b)=>b.total-a.total)}
+const when=x=>`<p class="date">${x.own?t('typed'):t('dated',{d:day(x.d,1),a:age(x.d)})}</p>`;
+const bk=x=>`<dl class="bk"><dt>${t('sale',{q:num(S.qty).toLocaleString('en-IN'),p:f(x.p)})}</dt><dd>₹${f(x.sale)}</dd>`+[[t('bComm',{n:x.pc}),x.comm],[t('bTr')+(x.n?', '+(x.n===1?t('trip1'):t('trips',{n:x.n})):''),x.tr],[t('bLoad'),x.load],[t('bWeigh'),x.weigh],[t('bOther'),x.other]].filter((y,i)=>i<4||y[1]).map(([h,v])=>`<dt>${h}</dt><dd>− ₹${f(v)}</dd>`).join('')+`<dt class="end">${t('hand')}</dt><dd class="end">${rs(x.total)}</dd></dl>`;
+function results(){const R=calc(),b=$('results');$('wa').hidden=!R||!R.length;if(!R||!R.length){b.innerHTML=`<p class="note">${R?t('noPrice'):t('none')}</p>`;return}
+const[a,...o]=R,z=R[R.length-1],gap=a.total-z.total;
+b.innerHTML=`<div class="best"><p class="soft" style="font-weight:700">${t('best')}</p><h3>${esc(name(markets,a.m))}</h3><p class="big">${rs(a.total)}</p><p style="font-weight:700">${a.total<0?t('loss'):t('hand')}${gap>0?' · '+t('more',{m:esc(name(markets,z.m)),x:f(gap)}):''}</p>${when(a)}${bk(a)}</div>`+o.map(x=>`<div class="other"><h3>${esc(name(markets,x.m))}</h3><b>${rs(x.total)}</b><span class="soft">${x.total<0?t('loss'):t('costs',{x:f(x.cost)})}</span><span class="less">${a.total>x.total?t('less',{x:f(a.total-x.total)}):''}</span><div class="wide">${when(x)}</div><details data-o="b|${esc(x.m)}"${S.open['b|'+x.m]?' open':''}><summary>${t('see')}</summary>${bk(x)}</details></div>`).join('');
+$('wa').href='https://wa.me/?text='+encodeURIComponent([t('app'),name(crops,S.crop)+', '+S.qty+' '+['क्विंटल','क्विंटल','quintals'][L()],...R.map((x,i)=>(i+1)+'. '+name(markets,x.m)+': '+rs(x.total)+' ('+(x.own?t('typed'):day(x.d,1))+')'),t('hand'),t('promise')].join('\n'))}
+const box=(id,label,k,m,val,typed)=>`<div><label for="${id}">${label}</label><input id="${id}" data-k="${k}" data-m="${esc(m)}" inputmode="decimal" autocomplete="off" value="${esc(typed??val)}"${typed!==undefined&&num(typed)===null?' aria-invalid="true"':''}></div>`;
+const costOf=m=>{const r=saved(m),p=num(S.price[m])||(r&&r.p)||0,q=num(S.qty)||0;return t('costs',{x:f(q?costs(m,p,q).cost:0)})};
+function fields(){$('modeHint').textContent=t('h'+S.mode,{v:set[LG.indexOf(S.lang)===2?0:LG.indexOf(S.lang)+1]});$('common').hidden=S.mode==='share';$('common').innerHTML=(S.mode==='km'?box('rate',t('fRate'),'rate','',common_('rate'),S.all.rate):'')+box('cap',t('fCap'),'cap','',common_('cap'),S.all.cap);
+$('fields').innerHTML=live().map(([m],i)=>{const r=saved(m),c=(k,l)=>box(k+i,t(l),k,m,preset(m,k),S.cost[m+'|'+k]);return`<details class="mk" data-o="e|${esc(m)}"${S.open['e|'+m]?' open':''}><summary>${esc(name(markets,m))}<span><i style="font-style:normal" id="t${i}">${costOf(m)}</i> · <u>${t('change')}</u></span></summary><div class="in">${box('p'+i,t('fPrice'),'price',m,r?r.p:'',S.price[m])}${S.mode==='km'?c('km','fKm'):S.mode==='trip'?c('fare','fFare'):c('share','fShare')}${c('comm','fComm')}${c('load','fLoad')}${c('weigh','fWeigh')}${c('other','fOther')}</div></details>`}).join('');$('ex').hidden=/^no$/i.test(set[5])}
+const sums=()=>live().forEach(([m],i)=>{const e=$('t'+i);if(e)e.textContent=costOf(m)});
+let pick=null;
+function prices(){const R=of(S.pm),c=esc(name(crops,S.crop));$('pTitle').innerHTML=t('pTitle',{c});$('pMk').innerHTML=live().map(([m])=>`<button data-pm="${esc(m)}" aria-pressed="${m===S.pm}">${esc(name(markets,m))}</button>`).join('');
+if(!R.length)return;const top=R.reduce((a,b)=>b.p>a.p?b:a),bot=R.reduce((a,b)=>b.p<a.p?b:a),n=R[R.length-1];
+$('three').innerHTML=[['newest',n],['high',top],['low',bot]].map(([k,r])=>`<div><span>${t(k)}</span><b>₹${f(r.p)}</b><span>${day(r.d,1)}</span></div>`).join('');
+$('tbl').innerHTML=`<table><thead><tr>${['hDate','hMin','hMax','hMod'].map(k=>`<th>${t(k)}</th>`).join('')}</tr></thead><tbody>${[...R].reverse().map(r=>`<tr><td>${day(r.d,1)}</td><td>${r.lo?f(r.lo):'–'}</td><td>${r.hi?f(r.hi):'–'}</td><td><b>${f(r.p)}</b></td></tr>`).join('')}</tbody></table>`;draw()}
+function draw(){const el=$('chart'),W=el.clientWidth,H=270,R=of(S.pm);if(!W||!R.length)return;const A=ms(R[0].d),B=ms(R[R.length-1].d),v=R.map(r=>r.p),lo=Math.floor((Math.min(...v)-60)/100)*100,hi=Math.ceil((Math.max(...v)+60)/100)*100,X=d=>B===A?W/2:52+(ms(d)-A)/(B-A)*(W-76),Y=p=>H-34-(p-lo)/(hi-lo)*(H-60);
+if(pick===null||!R[pick])pick=R.length-1;const st=(hi-lo)>800?400:(hi-lo)>400?200:100;let g='';for(let p=Math.ceil(lo/st)*st;p<=hi;p+=st)g+=`<path d="M46 ${Y(p)}H${W-8}" stroke="#d5e6d9"/><text x="0" y="${Y(p)+4}">${f(p)}</text>`;
+const r=R[pick],pts=R.map(q=>X(q.d)+' '+Y(q.p));el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.setAttribute('aria-label',name(markets,S.pm)+' '+R.map(q=>day(q.d)+' '+q.p).join(', '));
+el.innerHTML=g+`<path d="M${X(r.d)} 14V${H-34}" stroke="#f6b900" stroke-width="3"/>`+pts.slice(1).map((q,i)=>`<path d="M${pts[i]}L${q}" stroke="#1e7b34" stroke-width="3.5" stroke-linecap="round"${ms(R[i+1].d)-ms(R[i].d)>5?' stroke-dasharray="1 9"':''}/>`).join('')+R.map((q,i)=>`<circle cx="${X(q.d)}" cy="${Y(q.p)}" r="${i===pick?8:5}" fill="${i===pick?'#f6b900':'#1e7b34'}" stroke="${i===pick?'#14532d':'#fff'}" stroke-width="2"/>`).join('')+`<text x="46" y="${H-10}">${day(R[0].d,1)}</text>`+(B>A?`<text x="${W-8}" y="${H-10}" text-anchor="end">${day(R[R.length-1].d,1)}</text>`:'');
+$('read').textContent=day(r.d,1)+': ₹'+f(r.p);el.onpointerdown=el.onpointermove=e=>{const x=e.clientX-el.getBoundingClientRect().left;let b=0;R.forEach((q,i)=>{if(Math.abs(X(q.d)-x)<Math.abs(X(R[b].d)-x))b=i});if(b!==pick){pick=b;draw()}}}
+function research(){$('resNote').textContent=t('resNote');$('steps').innerHTML=[[1,'Collect','Real mandi prices, each with its date and source.'],[1,'Compare','Subtract commission, transport, loading and weighing, then rank the markets.'],[1,'Show','Marathi, Hindi and English on any phone.'],[0,'Learn','Collect 3 to 5 years of prices, then train the AI.'],[0,'Estimate','Show a likely price range, but only after testing.']].map(([on,h,b])=>`<div class="st"><span class="${on?'on':''}">${on?'Working':'Next'}</span><p><b>${h}.</b> ${b}</p></div>`).join('');
+const l=L();$('cover').innerHTML=`<table><thead><tr><th>Market</th><th>Days saved</th><th>First</th><th>Last</th></tr></thead><tbody>${live().map(([m])=>{const R=of(m),e=d=>{const[a,b,c]=d.split('-');return +c+' '+MON[2][b-1]+' '+a.slice(2)};return`<tr><td>${esc(m)}</td><td>${R.length}</td><td>${e(R[0].d)}</td><td>${e(R[R.length-1].d)}</td></tr>`}).join('')}</tbody></table>`;
+$('rates').innerHTML=`<table><thead><tr><th>Market</th><th>Km</th><th>Agent %</th><th>Load ₹</th><th>Weigh ₹</th></tr></thead><tbody>${live().map(x=>`<tr><td>${esc(x[0])}</td><td>${+x[3]}</td><td>${+x[4]}</td><td>${+x[5]}</td><td>${+x[6]}</td></tr>`).join('')}</tbody></table>`;$('rateNote').textContent='Starting village: '+set[0]+'. Vehicle: ₹'+set[3]+' per km, carries '+set[4]+' quintals. Km is one way. Agent % is the commission. Loading and weighing are per quintal.'+(/^no$/i.test(set[5])?'':' All these costs are samples until we collect real rates.');
+$('src').textContent='Price websites: '+[...new Set(P.map(r=>r.s).filter(Boolean))].join(', ')+'.'}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function all(){document.documentElement.lang=S.lang;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===S.lang));document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===S.mode));
+document.querySelectorAll('[data-tab]').forEach(b=>b.dataset.tab===S.tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));['sell','price','res'].forEach(i=>$(i).hidden=i!==S.tab);
+$('cropRow').innerHTML=crops.length>1?`<span class="lab">${t('crop')}</span><div class="seg">${crops.map(c=>`<button data-crop="${esc(c[0])}" aria-pressed="${c[0]===S.crop}">${esc(name(crops,c[0]))}</button>`).join('')}</div>`:`<p class="lab">${t('crop')}: <span class="crop">${esc(name(crops,S.crop))}</span></p>`;
+$('days').innerHTML=['',...common()].map(d=>`<button data-day="${d}" aria-pressed="${d===S.day}">${d?day(d,1):t('latest')}</button>`).join('');
+if(document.activeElement!==$('qty'))$('qty').value=S.qty;results();fields();prices();research();keep()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.lang)S.lang=d.lang;else if(d.tab){S.tab=d.tab;scrollTo(0,0)}else if(d.crop){S.crop=d.crop;S.day='';S.price={};pick=null}else if(d.day!==undefined){S.day=d.day}else if(d.pm){S.pm=d.pm;pick=null}
+else if(d.mode){S.mode=d.mode}
+else if(b.id==='plus'||b.id==='minus'){const q=num(S.qty)||0;S.qty=String(Math.min(9999,Math.max(1,+(q+(b.id==='plus'?1:-1)).toFixed(2))));$('qty').value=S.qty}
+else if(b.id==='reset'){S.price={};S.cost={};S.all={};S.mode='km'}else return;all()});
+document.addEventListener('input',e=>{const i=e.target,k=i.dataset.k;if(i.id==='qty')S.qty=i.value;else if(k){const o=k==='price'?S.price:k==='rate'||k==='cap'?S.all:S.cost,id=k==='price'?i.dataset.m:o===S.all?k:i.dataset.m+'|'+k;if(i.value.trim()==='')delete o[id];else o[id]=i.value;S.on=now();i.setAttribute('aria-invalid',i.value.trim()!==''&&num(i.value)===null)}else return;results();sums();keep()});
+document.addEventListener('change',e=>{const i=e.target;if(i.dataset.k&&i.value.trim()===''){const k=i.dataset.k,m=i.dataset.m;i.value=k==='price'?(saved(m)||{}).p??'':m?preset(m,k):common_(k)}});
+document.addEventListener('toggle',e=>{const o=e.target.dataset&&e.target.dataset.o;if(o){S.open[o]=e.target.open;keep()}},true);
+const ro=new ResizeObserver(()=>draw());ro.observe($('chart'));
+try{load(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+const hot=self.claude?.hot;hot?.snapshot(()=>S);all();hot?.ready?.(d=>{if(d&&d.lang){load(d);all()}});
+})();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
